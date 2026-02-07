@@ -224,10 +224,37 @@ full — Pills, avatar circles
 ### Don't
 - Use Tailwind default color names (`blue-500`, `slate-700`, `purple-600`)
 - Use cold grays for backgrounds or text
-- Fill buttons with accent color (use dark earth instead)
+- Use terracotta/red for primary action buttons — use forest green instead
 - Add images to article cards unless the content demands it
 - Use more than one accent color per view
 - Use `Inter`, `Crimson Pro`, or `Segoe UI` as primary heading fonts — they're AI-template red flags
+
+---
+
+## AI Tells — What to Audit
+
+These are signals that mark a UI as AI-generated. Scan for and remove them in every project.
+
+| Signal | What to scan for | Fix |
+|--------|-----------------|-----|
+| **Emoji soup** | `🚀🎉✨💡📚🧠🔄🤖⚡🙏` in headings, buttons, nav, section titles | Remove entirely or replace with a single subtle CSS/SVG icon |
+| **Exclamation overload** | `Great work!` `Let's go!` `Welcome!` `You're all set!` | Tone down to periods. Calm > cheerful |
+| **Generic purple/blue** | `purple-600`, `blue-500`, `indigo-500`, `violet` in CSS or Tailwind classes | Swap to earth palette tokens |
+| **Inter everywhere** | `font-family: Inter` or no intentional font choice at all | Use Libre Baskerville (headings) + IBM Plex Sans (body) |
+| **Cold dark mode** | `slate-900`, `zinc-800`, `gray-900`, `#1a1a2e` | Use warm `#1a120c` bg, `#2a1f17` surface |
+| **Rounded-full on containers** | `rounded-full`, `border-radius: 9999px` on cards, containers, large elements | Use 6-8px radius. Only pills/avatars get full rounding |
+| **Gradient headers** | `bg-gradient-to-r`, `linear-gradient` on headers/hero sections | Solid surface color + subtle border-bottom |
+| **"Powered by" / boilerplate footers** | Generic footer text, "Built with ❤️", "Powered by X" | Remove or make genuinely useful |
+| **Excessive border emphasis** | `ring-2 ring-purple-500`, `outline-2 outline-blue-500` on focus | Use `border-color: var(--accent-light)` |
+| **Generic hero copy** | "Welcome to [Product]" / "Your AI-powered..." / "Get started in seconds" | Write specific, honest copy or skip the hero |
+| **Card shadow overuse** | `shadow-lg`, `shadow-xl` on every element | Use shadow sparingly — only on hover or key elevated elements |
+| **Hover scale on everything** | `hover:scale-105` on all interactive elements | Reserve transforms for cards only; buttons get color shift |
+
+### How to use this checklist
+
+1. **New projects:** Include this in CLAUDE.md / copilot-instructions.md so agents avoid these patterns from the start
+2. **Existing projects:** Run a quick text search for the patterns above — `grep -rn '🚀\|🎉\|purple-600\|rounded-full\|shadow-xl' src/`
+3. **Code review:** Treat any of these as a style lint failure
 
 ---
 
@@ -241,13 +268,24 @@ DESIGN LANGUAGE:
 - Fonts: Libre Baskerville (headings, serif) + IBM Plex Sans (body, sans)
 - Background: #faf6f0 (warm cream, NOT white, NOT gray)
 - Text: #3d2b1f (deep earth brown, NOT black, NOT slate)
-- Accent: #c2452d (terracotta, NOT purple, NOT blue)
+- Accent: #c2452d (terracotta — for nav highlights, links, emphasis. NOT for primary buttons)
+- Primary action: #1a5c4c (forest green — for buttons, CTAs, "go" actions)
 - Borders: #ede4d5 (warm, NOT cold gray)
 - Cards: white surface, 1px warm border, 8px radius, no default shadow
-- Buttons: solid dark earth (#3d2b1f), NOT accent-colored
+- Buttons: forest green for actions, surface for secondary. NOT terracotta/red for actions
 - Whitespace: generous. Max reading width 680px.
 - Dark mode: chocolate/espresso tones (#1a120c bg), NOT slate/zinc
 - NEVER use Tailwind default colors. Use the token values.
+
+AI TELLS TO AVOID:
+- No emoji in headings, nav, buttons, or section titles
+- No exclamation marks in UI copy (periods, not enthusiasm)
+- No purple/blue/indigo accent colors
+- No gradient headers or hero sections
+- No shadow-lg/xl on every element
+- No rounded-full on containers (only pills/avatars)
+- No "Powered by" or "Built with ❤️" footers
+- No hover:scale on everything (reserve for cards only)
 ```
 
 ---

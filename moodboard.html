@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Language Moodboard — Find Your Visual Identity</title>
+  
+  <!-- Font Options -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========================================
+       MOODBOARD BASE STYLES
+       ======================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #fafaf8;
+      color: #2d2d2d;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ========================================
+       NAVIGATION
+       ======================================== */
+    .nav {
+      position: sticky;
+      top: 0;
+      background: rgba(250, 250, 248, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e8e6e1;
+      z-index: 100;
+      padding: 0 2rem;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      height: 56px;
+      overflow-x: auto;
+    }
+
+    .nav-brand {
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #8a8578;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav a {
+      font-size: 0.82rem;
+      color: #6b6b6b;
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .nav a:hover, .nav a.active {
+      color: #2d2d2d;
+      border-bottom-color: #2d2d2d;
+    }
+
+    /* ========================================
+       LAYOUT
+       ======================================== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid #e8e6e1;
+    }
+
+    section:last-child {
+      border-bottom: none;
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9a9386;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: #1a1a1a;
+      line-height: 1.3;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: #7a7a7a;
+      margin-top: 0.5rem;
+      max-width: 600px;
+    }
+
+    /* ========================================
+       HERO
+       ======================================== */
+    .hero {
+      padding: 5rem 0 4rem;
+      text-align: center;
+      border-bottom: 1px solid #e8e6e1;
+    }
+
+    .hero-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #9a9386;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: #1a1a1a;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #6b6b6b;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ========================================
+       1. REFERENCE ANALYSIS
+       ======================================== */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .ref-card {
+      border: 1px solid #e8e6e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .ref-card-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid #e8e6e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ref-card-header h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .ref-card-header a {
+      font-size: 0.8rem;
+      color: #9a9386;
+      text-decoration: none;
+    }
+
+    .ref-card-body {
+      padding: 1.5rem;
+    }
+
+    .ref-trait {
+      display: flex;
+      gap: 1rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #f0eeea;
+      font-size: 0.88rem;
+    }
+
+    .ref-trait:last-child { border-bottom: none; }
+
+    .ref-trait-label {
+      color: #9a9386;
+      min-width: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .ref-trait-value {
+      color: #2d2d2d;
+    }
+
+    .ref-takeaway {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #faf9f6;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #5a5a5a;
+      border-left: 3px solid #d4c5a9;
+    }
+
+    /* ========================================
+       2. YOUR CURRENT PROJECTS
+       ======================================== */
+    .current-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .current-card {
+      border: 1px solid #e8e6e1;
+      border-radius: 8px;
+      padding: 1.25rem;
+      background: #fff;
+    }
+
+    .current-card h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .current-swatch-row {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    .current-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .current-meta {
+      font-size: 0.78rem;
+      color: #9a9386;
+    }
+
+    .current-issue {
+      margin-top: 0.5rem;
+      font-size: 0.78rem;
+      color: #c17c3a;
+      font-style: italic;
+    }
+
+    /* ========================================
+       3. TYPOGRAPHY COMPARISON
+       ======================================== */
+    .font-pair {
+      border: 1px solid #e8e6e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+      margin-bottom: 1.5rem;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+
+    .font-pair:hover {
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .font-pair.selected {
+      border-color: #7a6c4f;
+      box-shadow: 0 0 0 1px #7a6c4f;
+    }
+
+    .font-pair-header {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #f0eeea;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .font-pair-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .font-pair-vibe {
+      font-size: 0.78rem;
+      color: #9a9386;
+      background: #f5f3ef;
+      padding: 2px 10px;
+      border-radius: 100px;
+    }
+
+    .font-pair-demo {
+      padding: 2rem 1.5rem;
+    }
+
+    .font-demo-heading {
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+      color: #1a1a1a;
+    }
+
+    .font-demo-subheading {
+      font-size: 1.15rem;
+      font-weight: 500;
+      line-height: 1.4;
+      margin-bottom: 1rem;
+      color: #4a4a4a;
+    }
+
+    .font-demo-body {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: #555;
+      max-width: 580px;
+    }
+
+    .font-demo-caption {
+      font-size: 0.8rem;
+      margin-top: 1rem;
+      color: #9a9386;
+      letter-spacing: 0.02em;
+    }
+
+    .font-demo-meta {
+      font-size: 0.75rem;
+      color: #b0a898;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #f0eeea;
+    }
+
+    /* ========================================
+       4. COLOR PALETTE OPTIONS
+       ======================================== */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .palette-card {
+      border: 1px solid #e8e6e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+
+    .palette-card:hover {
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .palette-card.selected {
+      border-color: #7a6c4f;
+      box-shadow: 0 0 0 1px #7a6c4f;
+    }
+
+    .palette-name-bar {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid #f0eeea;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .palette-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .palette-mood {
+      font-size: 0.75rem;
+      color: #9a9386;
+    }
+
+    .palette-swatches {
+      display: flex;
+      height: 64px;
+    }
+
+    .palette-swatch {
+      flex: 1;
+      position: relative;
+    }
+
+    .palette-swatch:hover .swatch-label {
+      opacity: 1;
+    }
+
+    .swatch-label {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      opacity: 0;
+      transition: opacity 0.2s;
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      padding: 1px 5px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .palette-demo {
+      padding: 1.5rem 1.25rem;
+    }
+
+    .palette-demo-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .palette-demo-bg {
+      padding: 1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .palette-demo-accent-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .palette-demo-link {
+      font-size: 0.88rem;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .palette-description {
+      font-size: 0.82rem;
+      color: #7a7a7a;
+      padding: 0 1.25rem 1.25rem;
+      line-height: 1.5;
+    }
+
+    /* Dark palette demo wrapper */
+    .dark-demo {
+      background: #1a1a1a;
+      border-radius: 6px;
+      padding: 1.5rem;
+      color: #e5e2dc;
+    }
+
+    /* ========================================
+       5. COMPONENT PATTERNS
+       ======================================== */
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .pattern-card {
+      border: 1px solid #e8e6e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .pattern-label {
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid #f0eeea;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9a9386;
+    }
+
+    .pattern-demo {
+      padding: 1.5rem;
+    }
+
+    /* Article card pattern */
+    .demo-article-card {
+      padding: 1.25rem;
+      border: 1px solid #e8e6e1;
+      border-radius: 6px;
+      transition: box-shadow 0.2s;
+    }
+
+    .demo-article-card:hover {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .demo-article-meta {
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9a9386;
+      margin-bottom: 0.5rem;
+    }
+
+    .demo-article-title {
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .demo-article-excerpt {
+      font-size: 0.88rem;
+      color: #6b6b6b;
+      line-height: 1.6;
+    }
+
+    /* Button patterns */
+    .demo-btn {
+      display: inline-block;
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .demo-btn-primary {
+      background: #3d3427;
+      color: #faf9f6;
+    }
+
+    .demo-btn-primary:hover {
+      background: #524730;
+    }
+
+    .demo-btn-secondary {
+      background: transparent;
+      color: #3d3427;
+      border: 1px solid #d4cfc5;
+    }
+
+    .demo-btn-secondary:hover {
+      background: #f5f3ef;
+    }
+
+    .demo-btn-ghost {
+      background: transparent;
+      color: #7a6c4f;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      padding-left: 0;
+    }
+
+    /* Nav pattern */
+    .demo-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid #e8e6e1;
+      border-radius: 6px;
+      background: #fafaf8;
+    }
+
+    .demo-nav-brand {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #3d3427;
+      margin-right: auto;
+    }
+
+    .demo-nav-link {
+      font-size: 0.82rem;
+      color: #7a7a7a;
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 1.5px solid transparent;
+    }
+
+    .demo-nav-link:hover, .demo-nav-link.active {
+      color: #2d2d2d;
+      border-bottom-color: #2d2d2d;
+    }
+
+    /* Blockquote pattern */
+    .demo-blockquote {
+      border-left: 3px solid #d4c5a9;
+      padding-left: 1.25rem;
+      margin: 0;
+    }
+
+    .demo-blockquote p {
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: #4a4a4a;
+      line-height: 1.6;
+    }
+
+    .demo-blockquote cite {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-size: 0.78rem;
+      color: #9a9386;
+      margin-top: 0.5rem;
+    }
+
+    /* Tag/badge pattern */
+    .demo-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .demo-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 100px;
+      border: 1px solid #e0dcd4;
+      color: #6b6b6b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* ========================================
+       6. SPACING & RHYTHM
+       ======================================== */
+    .spacing-scale {
+      display: flex;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .spacing-item {
+      text-align: center;
+    }
+
+    .spacing-box {
+      background: #d4c5a9;
+      border-radius: 3px;
+      margin-bottom: 0.5rem;
+    }
+
+    .spacing-label {
+      font-size: 0.7rem;
+      color: #9a9386;
+      font-family: 'IBM Plex Sans', monospace;
+    }
+
+    /* ========================================
+       7. LIVE PREVIEW (Interactive)
+       ======================================== */
+    .preview-section {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #e8e6e1;
+      overflow: hidden;
+    }
+
+    .preview-controls {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #e8e6e1;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: #faf9f6;
+    }
+
+    .preview-controls label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #7a7a7a;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .preview-controls select {
+      font-size: 0.85rem;
+      padding: 4px 8px;
+      border: 1px solid #d4cfc5;
+      border-radius: 4px;
+      background: #fff;
+      color: #2d2d2d;
+    }
+
+    .preview-body {
+      padding: 3rem;
+      transition: all 0.3s;
+    }
+
+    /* ========================================
+       FOOTER
+       ======================================== */
+    footer {
+      padding: 3rem 2rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #b0a898;
+      border-top: 1px solid #e8e6e1;
+    }
+
+    /* ========================================
+       RESPONSIVE
+       ======================================== */
+    @media (max-width: 768px) {
+      .ref-grid, .palette-grid, .pattern-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="nav-inner">
+    <span class="nav-brand">Moodboard</span>
+    <a href="#references">References</a>
+    <a href="#current">Current State</a>
+    <a href="#typography">Typography</a>
+    <a href="#palettes">Colors</a>
+    <a href="#components">Components</a>
+    <a href="#spacing">Spacing</a>
+    <a href="#preview">Live Preview</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="container">
+  <div class="hero">
+    <div class="hero-label">Design Language · Phase 1</div>
+    <h1>Finding Your Visual Identity</h1>
+    <p>A side-by-side exploration of typography, color, and layout patterns to define a design language that's uniquely you — not defaulting to AI-generated aesthetics.</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ============================================
+       SECTION 1: REFERENCE ANALYSIS
+       ============================================ -->
+  <section id="references">
+    <div class="section-header">
+      <div class="section-label">01 · Inspiration</div>
+      <div class="section-title">What You're Drawn To</div>
+      <div class="section-subtitle">Design DNA extracted from the sites you admire.</div>
+    </div>
+
+    <div class="ref-grid">
+      <div class="ref-card">
+        <div class="ref-card-header">
+          <h3>fs.blog</h3>
+          <a href="https://fs.blog" target="_blank">Visit →</a>
+        </div>
+        <div class="ref-card-body">
+          <div class="ref-trait">
+            <span class="ref-trait-label">MOOD</span>
+            <span class="ref-trait-value">Intellectual, unhurried, authoritative</span>
+          </div>
+          <div class="ref-trait">
+            <span class="ref-trait-label">COLORS</span>
+            <span class="ref-trait-value">Near-monochrome. Black text, white background, almost no accent color. Brand comes through voice, not color.</span>
+          </div>
+          <div class="ref-trait">
+            <span class="ref-trait-label">TYPOGRAPHY</span>
+            <span class="ref-trait-value">Serif headings (editorial feel), clean sans-serif body. Large, generous type sizes.</span>
+          </div>
+          <div class="ref-trait">
+            <span class="ref-trait-label">WHITESPACE</span>
+            <span class="ref-trait-value">Extremely generous. Content breathes. Feels like a well-typeset book.</span>
+          </div>
+          <div class="ref-trait">
+            <span class="ref-trait-label">LAYOUT</span>
+            <span class="ref-trait-value">Single column, content-first. No sidebar clutter. Narrow reading width.</span>
+          </div>
+          <div class="ref-trait">
+            <span class="ref-trait-label">PATTERN</span>
+            <span class="ref-trait-value">Magazine/editorial website. CTA sections are text-driven, not button-heavy.</span>
+          </div>
+          <div class="ref-takeaway">
+            <strong>Key Takeaway:</strong> Identity comes from typography and restraint, not from color. The absence of decoration IS the design statement.
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-card-header">
+          <h3>Your Existing Project</h3>
+          <a href="#" target="_blank">Visit →</a>
+        </div>
+        <div class="ref-card-body">
+          <div class="ref-trait">
+            <span class="ref-trait-label">MOOD</span>
+            <span class="ref-trait-value">Curated knowledge library, scholarly but accessible</span>
+          </div>
+          <div class="ref-trait">
+            <span class="ref-trait-label">COLORS</span>
+            <span class="ref-trait-value">Purple (#6d28d9) accent on gray/stone palette. Dark mode via Tailwind stone scale.</span>
+          </div>
+          <div class="ref-trait">
+            <span class="ref-trait-label">TYPOGRAPHY</span>
+            <span class="ref-trait-value">Crimson Pro (serif headings) + Inter (body). Good pairing but common in AI-generated sites.</span>
+          </div>
+          <div class="ref-trait">
+            <span class="ref-trait-label">WHITESPACE</span>
+            <span class="ref-trait-value">Good but could be more generous. Card grid adds density.</span>
+          </div>
+          <div class="ref-trait">
+            <span class="ref-trait-label">LAYOUT</span>
+            <span class="ref-trait-value">Card grid for articles, single column for reading. Stats bar at top.</span>
+          </div>
+          <div class="ref-trait">
+            <span class="ref-trait-label">PROBLEM</span>
+            <span class="ref-trait-value">Purple + gray + Inter = the default "AI built this" look. Feels generic.</span>
+          </div>
+          <div class="ref-takeaway">
+            <strong>Key Takeaway:</strong> The structure and content approach is right. The color and font choices need to become more distinctive to feel "authored."
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 2: YOUR CURRENT PROJECTS
+       ============================================ -->
+  <section id="current">
+    <div class="section-header">
+      <div class="section-label">02 · Audit</div>
+      <div class="section-title">Your Current Projects — Side by Side</div>
+      <div class="section-subtitle">Every project has a different personality. The goal: make them feel like siblings.</div>
+    </div>
+
+    <div class="current-grid">
+      <div class="current-card">
+        <h4>Project A — Knowledge Blog</h4>
+        <div class="current-swatch-row">
+          <div class="current-swatch" style="background: #6d28d9;" title="#6d28d9"></div>
+          <div class="current-swatch" style="background: #8b5cf6;" title="#8b5cf6"></div>
+          <div class="current-swatch" style="background: #f5f5f4;" title="stone-100"></div>
+          <div class="current-swatch" style="background: #1c1917;" title="stone-900"></div>
+        </div>
+        <div class="current-meta">Tailwind · Crimson Pro + Inter</div>
+        <div class="current-issue">⚠ Default AI purple palette</div>
+      </div>
+
+      <div class="current-card">
+        <h4>Project B — Learning App</h4>
+        <div class="current-swatch-row">
+          <div class="current-swatch" style="background: #7c3aed;" title="#7c3aed"></div>
+          <div class="current-swatch" style="background: #0f172a;" title="#0f172a"></div>
+          <div class="current-swatch" style="background: #1e293b;" title="#1e293b"></div>
+          <div class="current-swatch" style="background: #facc15;" title="#facc15"></div>
+        </div>
+        <div class="current-meta">Plain CSS · System fonts</div>
+        <div class="current-issue">⚠ Dark slate + purple = generic</div>
+      </div>
+
+      <div class="current-card">
+        <h4>Project C — Search Tool</h4>
+        <div class="current-swatch-row">
+          <div class="current-swatch" style="background: #4299e1;" title="#4299e1"></div>
+          <div class="current-swatch" style="background: #f5f5f5;" title="#f5f5f5"></div>
+          <div class="current-swatch" style="background: #2b6cb0;" title="#2b6cb0"></div>
+          <div class="current-swatch" style="background: #ebf8ff;" title="#ebf8ff"></div>
+        </div>
+        <div class="current-meta">Plain CSS · System fonts</div>
+        <div class="current-issue">⚠ Default Tailwind blue</div>
+      </div>
+
+      <div class="current-card">
+        <h4>Project D — Interactive Map</h4>
+        <div class="current-swatch-row">
+          <div class="current-swatch" style="background: #1a1a2e;" title="#1a1a2e"></div>
+          <div class="current-swatch" style="background: #e94560;" title="#e94560"></div>
+          <div class="current-swatch" style="background: #16213e;" title="#16213e"></div>
+          <div class="current-swatch" style="background: #0f3460;" title="#0f3460"></div>
+        </div>
+        <div class="current-meta">Plain CSS · System fonts</div>
+        <div class="current-issue">⚠ Has character but isolated</div>
+      </div>
+
+      <div class="current-card">
+        <h4>Project E — Personal Blog</h4>
+        <div class="current-swatch-row">
+          <div class="current-swatch" style="background: #6d28d9;" title="#6d28d9"></div>
+          <div class="current-swatch" style="background: #8b5cf6;" title="#8b5cf6"></div>
+          <div class="current-swatch" style="background: #f5f5f4;" title="stone-100"></div>
+          <div class="current-swatch" style="background: #1c1917;" title="stone-900"></div>
+        </div>
+        <div class="current-meta">Tailwind · Crimson Pro + Inter</div>
+        <div class="current-issue">⚠ Identical to Project A</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 3: TYPOGRAPHY COMPARISON
+       ============================================ -->
+  <section id="typography">
+    <div class="section-header">
+      <div class="section-label">03 · Typography</div>
+      <div class="section-title">Font Pairings — Compare Live</div>
+      <div class="section-subtitle">Click a pairing to select it. Typography is the strongest differentiator — the right pair will make everything feel intentional.</div>
+    </div>
+
+    <!-- Pair A: Current -->
+    <div class="font-pair" onclick="selectFont(this)" data-serif="'Crimson Pro'" data-sans="'Inter'">
+      <div class="font-pair-header">
+        <span class="font-pair-name">A · Crimson Pro + Inter</span>
+        <span class="font-pair-vibe">Your current pairing</span>
+      </div>
+      <div class="font-pair-demo">
+        <div class="font-demo-heading" style="font-family: 'Crimson Pro', Georgia, serif;">The Art of Thinking Clearly</div>
+        <div class="font-demo-subheading" style="font-family: 'Inter', sans-serif; font-weight: 500;">Mental models for better decision-making</div>
+        <div class="font-demo-body" style="font-family: 'Inter', sans-serif;">The best way to understand something is to try and change it. The world is not run by thought, nor by imagination, but by opinion. We are drowning in information but starving for wisdom.</div>
+        <div class="font-demo-caption" style="font-family: 'Inter', sans-serif;">ARTICLE · 7 MIN READ · JAN 2026</div>
+        <div class="font-demo-meta">Widely used in AI-generated UIs. Clean but no longer distinctive.</div>
+      </div>
+    </div>
+
+    <!-- Pair B: Editorial Classic -->
+    <div class="font-pair" onclick="selectFont(this)" data-serif="'Libre Baskerville'" data-sans="'IBM Plex Sans'">
+      <div class="font-pair-header">
+        <span class="font-pair-name">B · Libre Baskerville + IBM Plex Sans</span>
+        <span class="font-pair-vibe">Editorial · Classic</span>
+      </div>
+      <div class="font-pair-demo">
+        <div class="font-demo-heading" style="font-family: 'Libre Baskerville', Georgia, serif;">The Art of Thinking Clearly</div>
+        <div class="font-demo-subheading" style="font-family: 'IBM Plex Sans', sans-serif; font-weight: 500;">Mental models for better decision-making</div>
+        <div class="font-demo-body" style="font-family: 'IBM Plex Sans', sans-serif;">The best way to understand something is to try and change it. The world is not run by thought, nor by imagination, but by opinion. We are drowning in information but starving for wisdom.</div>
+        <div class="font-demo-caption" style="font-family: 'IBM Plex Sans', sans-serif;">ARTICLE · 7 MIN READ · JAN 2026</div>
+        <div class="font-demo-meta">Baskerville has gravitas (fs.blog energy). IBM Plex is distinctive — designed for clarity, not decoration.</div>
+      </div>
+    </div>
+
+    <!-- Pair C: Modern Warm -->
+    <div class="font-pair" onclick="selectFont(this)" data-serif="'Source Serif 4'" data-sans="'DM Sans'">
+      <div class="font-pair-header">
+        <span class="font-pair-name">C · Source Serif 4 + DM Sans</span>
+        <span class="font-pair-vibe">Modern · Warm</span>
+      </div>
+      <div class="font-pair-demo">
+        <div class="font-demo-heading" style="font-family: 'Source Serif 4', Georgia, serif;">The Art of Thinking Clearly</div>
+        <div class="font-demo-subheading" style="font-family: 'DM Sans', sans-serif; font-weight: 500;">Mental models for better decision-making</div>
+        <div class="font-demo-body" style="font-family: 'DM Sans', sans-serif;">The best way to understand something is to try and change it. The world is not run by thought, nor by imagination, but by opinion. We are drowning in information but starving for wisdom.</div>
+        <div class="font-demo-caption" style="font-family: 'DM Sans', sans-serif;">ARTICLE · 7 MIN READ · JAN 2026</div>
+        <div class="font-demo-meta">Source Serif has an Adobe pedigree — refined but approachable. DM Sans is geometric and modern.</div>
+      </div>
+    </div>
+
+    <!-- Pair D: Expressive -->
+    <div class="font-pair" onclick="selectFont(this)" data-serif="'Fraunces'" data-sans="'Plus Jakarta Sans'">
+      <div class="font-pair-header">
+        <span class="font-pair-name">D · Fraunces + Plus Jakarta Sans</span>
+        <span class="font-pair-vibe">Expressive · Distinctive</span>
+      </div>
+      <div class="font-pair-demo">
+        <div class="font-demo-heading" style="font-family: 'Fraunces', Georgia, serif; font-weight: 600;">The Art of Thinking Clearly</div>
+        <div class="font-demo-subheading" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500;">Mental models for better decision-making</div>
+        <div class="font-demo-body" style="font-family: 'Plus Jakarta Sans', sans-serif;">The best way to understand something is to try and change it. The world is not run by thought, nor by imagination, but by opinion. We are drowning in information but starving for wisdom.</div>
+        <div class="font-demo-caption" style="font-family: 'Plus Jakarta Sans', sans-serif;">ARTICLE · 7 MIN READ · JAN 2026</div>
+        <div class="font-demo-meta">Fraunces is a variable "old-style" font with personality — quirky serifs. Jakarta Sans is warm geometric. Very "I chose this deliberately."</div>
+      </div>
+    </div>
+
+    <!-- Pair E: Scholarly -->
+    <div class="font-pair" onclick="selectFont(this)" data-serif="'Lora'" data-sans="'Inter'">
+      <div class="font-pair-header">
+        <span class="font-pair-name">E · Lora + Inter</span>
+        <span class="font-pair-vibe">Scholarly · Balanced</span>
+      </div>
+      <div class="font-pair-demo">
+        <div class="font-demo-heading" style="font-family: 'Lora', Georgia, serif;">The Art of Thinking Clearly</div>
+        <div class="font-demo-subheading" style="font-family: 'Inter', sans-serif; font-weight: 500;">Mental models for better decision-making</div>
+        <div class="font-demo-body" style="font-family: 'Inter', sans-serif;">The best way to understand something is to try and change it. The world is not run by thought, nor by imagination, but by opinion. We are drowning in information but starving for wisdom.</div>
+        <div class="font-demo-caption" style="font-family: 'Inter', sans-serif;">ARTICLE · 7 MIN READ · JAN 2026</div>
+        <div class="font-demo-meta">Lora is well-brushed and calligraphic — more personality than Crimson Pro. Keeps Inter for familiarity.</div>
+      </div>
+    </div>
+
+    <!-- Pair F: IBM Heritage -->
+    <div class="font-pair" onclick="selectFont(this)" data-serif="'IBM Plex Serif'" data-sans="'IBM Plex Sans'">
+      <div class="font-pair-header">
+        <span class="font-pair-name">F · IBM Plex Serif + IBM Plex Sans</span>
+        <span class="font-pair-vibe">Engineered · Cohesive</span>
+      </div>
+      <div class="font-pair-demo">
+        <div class="font-demo-heading" style="font-family: 'IBM Plex Serif', Georgia, serif;">The Art of Thinking Clearly</div>
+        <div class="font-demo-subheading" style="font-family: 'IBM Plex Sans', sans-serif; font-weight: 500;">Mental models for better decision-making</div>
+        <div class="font-demo-body" style="font-family: 'IBM Plex Sans', sans-serif;">The best way to understand something is to try and change it. The world is not run by thought, nor by imagination, but by opinion. We are drowning in information but starving for wisdom.</div>
+        <div class="font-demo-caption" style="font-family: 'IBM Plex Sans', sans-serif;">ARTICLE · 7 MIN READ · JAN 2026</div>
+        <div class="font-demo-meta">Same type family = perfect harmony. Has an "engineered with care" feeling. Uncommon in AI-generated UIs.</div>
+      </div>
+    </div>
+
+    <!-- Pair G: Playfair Bold -->
+    <div class="font-pair" onclick="selectFont(this)" data-serif="'Playfair Display'" data-sans="'DM Sans'">
+      <div class="font-pair-header">
+        <span class="font-pair-name">G · Playfair Display + DM Sans</span>
+        <span class="font-pair-vibe">Bold · Magazine</span>
+      </div>
+      <div class="font-pair-demo">
+        <div class="font-demo-heading" style="font-family: 'Playfair Display', Georgia, serif; font-weight: 700;">The Art of Thinking Clearly</div>
+        <div class="font-demo-subheading" style="font-family: 'DM Sans', sans-serif; font-weight: 500;">Mental models for better decision-making</div>
+        <div class="font-demo-body" style="font-family: 'DM Sans', sans-serif;">The best way to understand something is to try and change it. The world is not run by thought, nor by imagination, but by opinion. We are drowning in information but starving for wisdom.</div>
+        <div class="font-demo-caption" style="font-family: 'DM Sans', sans-serif;">ARTICLE · 7 MIN READ · JAN 2026</div>
+        <div class="font-demo-meta">Playfair is dramatic — high contrast strokes. Makes a bold visual statement. Popular but ownable at the right weight.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 4: COLOR PALETTES
+       ============================================ -->
+  <section id="palettes">
+    <div class="section-header">
+      <div class="section-label">04 · Color</div>
+      <div class="section-title">Palette Options — Beyond AI Purple</div>
+      <div class="section-subtitle">Click a palette to select it. Hover swatches for hex values. Each avoids the "Tailwind default" problem.</div>
+    </div>
+
+    <div class="palette-grid">
+
+      <!-- Palette 1: Scholar's Study -->
+      <div class="palette-card" onclick="selectPalette(this)" data-palette="scholars-study">
+        <div class="palette-name-bar">
+          <span class="palette-name">Scholar's Study</span>
+          <span class="palette-mood">Warm · Intellectual</span>
+        </div>
+        <div class="palette-swatches">
+          <div class="palette-swatch" style="background: #faf8f4;"><span class="swatch-label">#faf8f4</span></div>
+          <div class="palette-swatch" style="background: #f0ece4;"><span class="swatch-label">#f0ece4</span></div>
+          <div class="palette-swatch" style="background: #d4c5a9;"><span class="swatch-label">#d4c5a9</span></div>
+          <div class="palette-swatch" style="background: #7a6c4f;"><span class="swatch-label">#7a6c4f</span></div>
+          <div class="palette-swatch" style="background: #3d3427;"><span class="swatch-label">#3d3427</span></div>
+          <div class="palette-swatch" style="background: #1a1610;"><span class="swatch-label">#1a1610</span></div>
+          <div class="palette-swatch" style="background: #8b6914;"><span class="swatch-label">#8b6914</span></div>
+          <div class="palette-swatch" style="background: #2d6a4f;"><span class="swatch-label">#2d6a4f</span></div>
+        </div>
+        <div class="palette-demo" style="padding: 1rem 1.25rem;">
+          <div class="palette-demo-bg" style="background: #faf8f4; color: #3d3427; border: 1px solid #f0ece4;">
+            Body text on warm cream background. <a href="#" class="palette-demo-link" style="color: #8b6914;">Links in aged gold</a>.
+            <div style="margin-top: 0.5rem;">
+              <span class="palette-demo-accent-pill" style="background: #3d3427; color: #faf8f4;">Primary</span>
+              <span class="palette-demo-accent-pill" style="background: #8b6914; color: #faf8f4;">Accent</span>
+              <span class="palette-demo-accent-pill" style="background: #2d6a4f; color: #faf8f4;">Success</span>
+            </div>
+          </div>
+        </div>
+        <div class="palette-description">Aged paper, leather books, warm lamplight. Accent is old gold — like a library seal. Avoids all Tailwind defaults. Feels like you read and you meant this.</div>
+      </div>
+
+      <!-- Palette 2: Ink & Stone -->
+      <div class="palette-card" onclick="selectPalette(this)" data-palette="ink-stone">
+        <div class="palette-name-bar">
+          <span class="palette-name">Ink & Stone</span>
+          <span class="palette-mood">Cool · Monastic</span>
+        </div>
+        <div class="palette-swatches">
+          <div class="palette-swatch" style="background: #f7f7f5;"><span class="swatch-label">#f7f7f5</span></div>
+          <div class="palette-swatch" style="background: #e8e6e1;"><span class="swatch-label">#e8e6e1</span></div>
+          <div class="palette-swatch" style="background: #b0a898;"><span class="swatch-label">#b0a898</span></div>
+          <div class="palette-swatch" style="background: #6b6560;"><span class="swatch-label">#6b6560</span></div>
+          <div class="palette-swatch" style="background: #363330;"><span class="swatch-label">#363330</span></div>
+          <div class="palette-swatch" style="background: #1a1918;"><span class="swatch-label">#1a1918</span></div>
+          <div class="palette-swatch" style="background: #5a7d6e;"><span class="swatch-label">#5a7d6e</span></div>
+          <div class="palette-swatch" style="background: #8b4513;"><span class="swatch-label">#8b4513</span></div>
+        </div>
+        <div class="palette-demo" style="padding: 1rem 1.25rem;">
+          <div class="palette-demo-bg" style="background: #f7f7f5; color: #363330; border: 1px solid #e8e6e1;">
+            Body text on stone-gray background. <a href="#" class="palette-demo-link" style="color: #5a7d6e;">Links in sage green</a>.
+            <div style="margin-top: 0.5rem;">
+              <span class="palette-demo-accent-pill" style="background: #363330; color: #f7f7f5;">Primary</span>
+              <span class="palette-demo-accent-pill" style="background: #5a7d6e; color: #f7f7f5;">Accent</span>
+              <span class="palette-demo-accent-pill" style="background: #8b4513; color: #f7f7f5;">Warm</span>
+            </div>
+          </div>
+        </div>
+        <div class="palette-description">Inspired by fs.blog's restraint. Stone grays with sage green accent. Like a zen garden. The accent barely whispers — content does the talking.</div>
+      </div>
+
+      <!-- Palette 3: Deep Evening -->
+      <div class="palette-card" onclick="selectPalette(this)" data-palette="deep-evening">
+        <div class="palette-name-bar">
+          <span class="palette-name">Deep Evening</span>
+          <span class="palette-mood">Dark · Premium</span>
+        </div>
+        <div class="palette-swatches">
+          <div class="palette-swatch" style="background: #e5e2dc;"><span class="swatch-label">#e5e2dc</span></div>
+          <div class="palette-swatch" style="background: #a09a8f;"><span class="swatch-label">#a09a8f</span></div>
+          <div class="palette-swatch" style="background: #5c564d;"><span class="swatch-label">#5c564d</span></div>
+          <div class="palette-swatch" style="background: #2a2622;"><span class="swatch-label">#2a2622</span></div>
+          <div class="palette-swatch" style="background: #1a1816;"><span class="swatch-label">#1a1816</span></div>
+          <div class="palette-swatch" style="background: #0f0e0d;"><span class="swatch-label">#0f0e0d</span></div>
+          <div class="palette-swatch" style="background: #c9a84c;"><span class="swatch-label">#c9a84c</span></div>
+          <div class="palette-swatch" style="background: #e07040;"><span class="swatch-label">#e07040</span></div>
+        </div>
+        <div class="palette-demo" style="padding: 1rem 1.25rem;">
+          <div class="dark-demo" style="background: #1a1816; color: #e5e2dc;">
+            Body text on deep evening dark. <a href="#" class="palette-demo-link" style="color: #c9a84c;">Links in muted gold</a>.
+            <div style="margin-top: 0.5rem;">
+              <span class="palette-demo-accent-pill" style="background: #c9a84c; color: #1a1816;">Accent</span>
+              <span class="palette-demo-accent-pill" style="background: #e07040; color: #1a1816;">Warm</span>
+              <span class="palette-demo-accent-pill" style="border: 1px solid #5c564d; color: #a09a8f;">Subtle</span>
+            </div>
+          </div>
+        </div>
+        <div class="palette-description">Dark-mode-first. Rich charcoal (not Tailwind slate) with aged gold and terracotta accents. Feels like a private members' club.</div>
+      </div>
+
+      <!-- Palette 4: Indian Earth -->
+      <div class="palette-card" onclick="selectPalette(this)" data-palette="indian-earth">
+        <div class="palette-name-bar">
+          <span class="palette-name">Indian Earth</span>
+          <span class="palette-mood">Rooted · Warm</span>
+        </div>
+        <div class="palette-swatches">
+          <div class="palette-swatch" style="background: #faf6f0;"><span class="swatch-label">#faf6f0</span></div>
+          <div class="palette-swatch" style="background: #ede4d5;"><span class="swatch-label">#ede4d5</span></div>
+          <div class="palette-swatch" style="background: #c4a67d;"><span class="swatch-label">#c4a67d</span></div>
+          <div class="palette-swatch" style="background: #8b5e3c;"><span class="swatch-label">#8b5e3c</span></div>
+          <div class="palette-swatch" style="background: #3d2b1f;"><span class="swatch-label">#3d2b1f</span></div>
+          <div class="palette-swatch" style="background: #1a120c;"><span class="swatch-label">#1a120c</span></div>
+          <div class="palette-swatch" style="background: #c2452d;"><span class="swatch-label">#c2452d</span></div>
+          <div class="palette-swatch" style="background: #1a5c4c;"><span class="swatch-label">#1a5c4c</span></div>
+        </div>
+        <div class="palette-demo" style="padding: 1rem 1.25rem;">
+          <div class="palette-demo-bg" style="background: #faf6f0; color: #3d2b1f; border: 1px solid #ede4d5;">
+            Body text on natural cotton background. <a href="#" class="palette-demo-link" style="color: #c2452d;">Links in red earth</a>.
+            <div style="margin-top: 0.5rem;">
+              <span class="palette-demo-accent-pill" style="background: #3d2b1f; color: #faf6f0;">Primary</span>
+              <span class="palette-demo-accent-pill" style="background: #c2452d; color: #faf6f0;">Accent</span>
+              <span class="palette-demo-accent-pill" style="background: #1a5c4c; color: #faf6f0;">Forest</span>
+            </div>
+          </div>
+        </div>
+        <div class="palette-description">Sandstone, terracotta, deep forest green. Draws from Indian earth tones — clay, turmeric, aged copper. Personal without being cliché.</div>
+      </div>
+
+      <!-- Palette 5: Ocean Ink -->
+      <div class="palette-card" onclick="selectPalette(this)" data-palette="ocean-ink">
+        <div class="palette-name-bar">
+          <span class="palette-name">Ocean Ink</span>
+          <span class="palette-mood">Deep · Focused</span>
+        </div>
+        <div class="palette-swatches">
+          <div class="palette-swatch" style="background: #f5f6f8;"><span class="swatch-label">#f5f6f8</span></div>
+          <div class="palette-swatch" style="background: #dfe3ea;"><span class="swatch-label">#dfe3ea</span></div>
+          <div class="palette-swatch" style="background: #8891a5;"><span class="swatch-label">#8891a5</span></div>
+          <div class="palette-swatch" style="background: #4a5468;"><span class="swatch-label">#4a5468</span></div>
+          <div class="palette-swatch" style="background: #1e2536;"><span class="swatch-label">#1e2536</span></div>
+          <div class="palette-swatch" style="background: #0d111a;"><span class="swatch-label">#0d111a</span></div>
+          <div class="palette-swatch" style="background: #2e7d6a;"><span class="swatch-label">#2e7d6a</span></div>
+          <div class="palette-swatch" style="background: #d4763b;"><span class="swatch-label">#d4763b</span></div>
+        </div>
+        <div class="palette-demo" style="padding: 1rem 1.25rem;">
+          <div class="palette-demo-bg" style="background: #f5f6f8; color: #1e2536; border: 1px solid #dfe3ea;">
+            Body text on cool paper. <a href="#" class="palette-demo-link" style="color: #2e7d6a;">Links in deep teal</a>.
+            <div style="margin-top: 0.5rem;">
+              <span class="palette-demo-accent-pill" style="background: #1e2536; color: #f5f6f8;">Primary</span>
+              <span class="palette-demo-accent-pill" style="background: #2e7d6a; color: #f5f6f8;">Teal</span>
+              <span class="palette-demo-accent-pill" style="background: #d4763b; color: #f5f6f8;">Copper</span>
+            </div>
+          </div>
+        </div>
+        <div class="palette-description">Deep blue-gray ink tones with teal and copper accents. Like writing notes in a Moleskine by the sea. Cool but not cold.</div>
+      </div>
+
+      <!-- Palette 6: Minimalist -->
+      <div class="palette-card" onclick="selectPalette(this)" data-palette="minimalist">
+        <div class="palette-name-bar">
+          <span class="palette-name">Pure Minimalist</span>
+          <span class="palette-mood">Stark · fs.blog-inspired</span>
+        </div>
+        <div class="palette-swatches">
+          <div class="palette-swatch" style="background: #ffffff;"><span class="swatch-label">#ffffff</span></div>
+          <div class="palette-swatch" style="background: #f0f0f0;"><span class="swatch-label">#f0f0f0</span></div>
+          <div class="palette-swatch" style="background: #c0c0c0;"><span class="swatch-label">#c0c0c0</span></div>
+          <div class="palette-swatch" style="background: #777777;"><span class="swatch-label">#777777</span></div>
+          <div class="palette-swatch" style="background: #333333;"><span class="swatch-label">#333333</span></div>
+          <div class="palette-swatch" style="background: #111111;"><span class="swatch-label">#111111</span></div>
+          <div class="palette-swatch" style="background: #1a1a1a;"><span class="swatch-label">#1a1a1a</span></div>
+          <div class="palette-swatch" style="background: #b22222;"><span class="swatch-label">#b22222</span></div>
+        </div>
+        <div class="palette-demo" style="padding: 1rem 1.25rem;">
+          <div class="palette-demo-bg" style="background: #fff; color: #333; border: 1px solid #f0f0f0;">
+            Body text — stark black on white. <a href="#" class="palette-demo-link" style="color: #333; text-decoration-color: #c0c0c0;">Links underlined subtly</a>.
+            <div style="margin-top: 0.5rem;">
+              <span class="palette-demo-accent-pill" style="background: #1a1a1a; color: #fff;">Primary</span>
+              <span class="palette-demo-accent-pill" style="border: 1px solid #c0c0c0; color: #777;">Secondary</span>
+              <span class="palette-demo-accent-pill" style="background: #b22222; color: #fff;">Alert only</span>
+            </div>
+          </div>
+        </div>
+        <div class="palette-description">Maximum restraint. Color is used only for errors. Everything else is grayscale. Typography and whitespace do all the work. The fs.blog approach taken to its logical end.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 5: COMPONENT PATTERNS
+       ============================================ -->
+  <section id="components">
+    <div class="section-header">
+      <div class="section-label">05 · Patterns</div>
+      <div class="section-title">Component Language</div>
+      <div class="section-subtitle">How individual elements should feel. These use the "Scholar's Study" palette as a starting point.</div>
+    </div>
+
+    <div class="pattern-grid">
+      <!-- Navigation -->
+      <div class="pattern-card">
+        <div class="pattern-label">Navigation</div>
+        <div class="pattern-demo">
+          <div class="demo-nav">
+            <span class="demo-nav-brand">your·brand</span>
+            <a href="#" class="demo-nav-link active">Articles</a>
+            <a href="#" class="demo-nav-link">Projects</a>
+            <a href="#" class="demo-nav-link">About</a>
+          </div>
+          <div style="margin-top: 1rem; font-size: 0.78rem; color: #9a9386;">
+            Minimal. Brand as text mark. Subtle underline for active state. No background colors.
+          </div>
+        </div>
+      </div>
+
+      <!-- Article Card -->
+      <div class="pattern-card">
+        <div class="pattern-label">Article Card</div>
+        <div class="pattern-demo">
+          <div class="demo-article-card">
+            <div class="demo-article-meta">Mental Models · 7 min read</div>
+            <div class="demo-article-title">The Map Is Not the Territory</div>
+            <div class="demo-article-excerpt">The map of reality is not reality. Even the best maps are imperfect, because they are reductions of what they represent.</div>
+          </div>
+          <div style="margin-top: 1rem; font-size: 0.78rem; color: #9a9386;">
+            Content-led. No image. Serif title for editorial feel. Metadata understated.
+          </div>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="pattern-card">
+        <div class="pattern-label">Buttons & Actions</div>
+        <div class="pattern-demo">
+          <button class="demo-btn demo-btn-primary">Read Article</button>
+          <button class="demo-btn demo-btn-secondary">Browse All</button>
+          <a href="#" class="demo-btn demo-btn-ghost">Learn more →</a>
+          <div style="margin-top: 1rem; font-size: 0.78rem; color: #9a9386;">
+            Three tiers: solid (rare), outlined (common), ghost/text link (most common). Buttons are understated.
+          </div>
+        </div>
+      </div>
+
+      <!-- Blockquote -->
+      <div class="pattern-card">
+        <div class="pattern-label">Blockquote</div>
+        <div class="pattern-demo">
+          <blockquote class="demo-blockquote">
+            <p>"The greatest enemy of knowledge is not ignorance, it is the illusion of knowledge."</p>
+            <cite>— Daniel J. Boorstin</cite>
+          </blockquote>
+          <div style="margin-top: 1rem; font-size: 0.78rem; color: #9a9386;">
+            Left border in muted gold. Serif italic for the quote. Attribution in small caps-style sans.
+          </div>
+        </div>
+      </div>
+
+      <!-- Tags -->
+      <div class="pattern-card">
+        <div class="pattern-label">Tags & Badges</div>
+        <div class="pattern-demo">
+          <div class="demo-tags">
+            <span class="demo-tag">Mental Models</span>
+            <span class="demo-tag">Decision Making</span>
+            <span class="demo-tag">Learning</span>
+            <span class="demo-tag">Psychology</span>
+          </div>
+          <div style="margin-top: 1rem; font-size: 0.78rem; color: #9a9386;">
+            Pill-shaped, bordered (no fill). Uppercase, small. Tags should not compete with content.
+          </div>
+        </div>
+      </div>
+
+      <!-- Spacing Rhythm -->
+      <div class="pattern-card">
+        <div class="pattern-label">Spacing Rhythm</div>
+        <div class="pattern-demo">
+          <div style="font-size: 0.82rem; color: #6b6b6b; margin-bottom: 1rem;">A consistent 4px base unit scale:</div>
+          <div class="spacing-scale">
+            <div class="spacing-item"><div class="spacing-box" style="width: 16px; height: 16px;"></div><div class="spacing-label">4</div></div>
+            <div class="spacing-item"><div class="spacing-box" style="width: 16px; height: 24px;"></div><div class="spacing-label">8</div></div>
+            <div class="spacing-item"><div class="spacing-box" style="width: 16px; height: 32px;"></div><div class="spacing-label">12</div></div>
+            <div class="spacing-item"><div class="spacing-box" style="width: 16px; height: 40px;"></div><div class="spacing-label">16</div></div>
+            <div class="spacing-item"><div class="spacing-box" style="width: 16px; height: 56px;"></div><div class="spacing-label">24</div></div>
+            <div class="spacing-item"><div class="spacing-box" style="width: 16px; height: 72px;"></div><div class="spacing-label">32</div></div>
+            <div class="spacing-item"><div class="spacing-box" style="width: 16px; height: 96px;"></div><div class="spacing-label">48</div></div>
+            <div class="spacing-item"><div class="spacing-box" style="width: 16px; height: 128px;"></div><div class="spacing-label">64</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 6: LIVE PREVIEW
+       ============================================ -->
+  <section id="preview">
+    <div class="section-header">
+      <div class="section-label">06 · Preview</div>
+      <div class="section-title">Live Composition</div>
+      <div class="section-subtitle">See how your selections come together as a complete page. Use the controls to switch between palettes and fonts.</div>
+    </div>
+
+    <div class="preview-section">
+      <div class="preview-controls">
+        <label>Palette:</label>
+        <select id="previewPalette" onchange="updatePreview()">
+          <option value="scholars-study">Scholar's Study</option>
+          <option value="ink-stone">Ink & Stone</option>
+          <option value="deep-evening">Deep Evening</option>
+          <option value="indian-earth">Indian Earth</option>
+          <option value="ocean-ink">Ocean Ink</option>
+          <option value="minimalist">Pure Minimalist</option>
+        </select>
+
+        <label>Font Heading:</label>
+        <select id="previewSerifFont" onchange="updatePreview()">
+          <option value="'Crimson Pro', Georgia, serif">Crimson Pro</option>
+          <option value="'Libre Baskerville', Georgia, serif">Libre Baskerville</option>
+          <option value="'Source Serif 4', Georgia, serif">Source Serif 4</option>
+          <option value="'Fraunces', Georgia, serif">Fraunces</option>
+          <option value="'Lora', Georgia, serif">Lora</option>
+          <option value="'IBM Plex Serif', Georgia, serif">IBM Plex Serif</option>
+          <option value="'Playfair Display', Georgia, serif">Playfair Display</option>
+        </select>
+
+        <label>Font Body:</label>
+        <select id="previewSansFont" onchange="updatePreview()">
+          <option value="'Inter', system-ui, sans-serif">Inter</option>
+          <option value="'IBM Plex Sans', system-ui, sans-serif">IBM Plex Sans</option>
+          <option value="'DM Sans', system-ui, sans-serif">DM Sans</option>
+          <option value="'Plus Jakarta Sans', system-ui, sans-serif">Plus Jakarta Sans</option>
+        </select>
+      </div>
+
+      <div class="preview-body" id="previewBody" style="background: #faf8f4; color: #3d3427;">
+
+        <!-- Preview navigation -->
+        <div style="display: flex; align-items: center; gap: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #ede4d5; margin-bottom: 2rem;">
+          <span id="pvNavBrand" style="font-weight: 600; font-size: 0.9rem; margin-right: auto;">your·brand</span>
+          <a href="#" style="font-size: 0.82rem; text-decoration: none;" id="pvNavLink1">Articles</a>
+          <a href="#" style="font-size: 0.82rem; text-decoration: none;" id="pvNavLink2">Projects</a>
+          <a href="#" style="font-size: 0.82rem; text-decoration: none;" id="pvNavLink3">About</a>
+        </div>
+
+        <!-- Preview main heading -->
+        <div id="pvLabel" style="font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.5rem;">Personal Knowledge Library</div>
+        <h1 id="pvHeading" style="font-size: 2.4rem; font-weight: 400; line-height: 1.2; margin-bottom: 0.75rem;">Timeless ideas for clearer thinking</h1>
+        <p id="pvSubtext" style="font-size: 1.05rem; line-height: 1.6; margin-bottom: 2.5rem; max-width: 560px;">Curated articles on mental models, decision-making, and wisdom from the world's best thinkers.</p>
+
+        <!-- Preview article cards -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+          <div id="pvCard1" style="padding: 1.25rem; border-radius: 6px;">
+            <div id="pvCardMeta1" style="font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem;">Mental Models · 7 min</div>
+            <div id="pvCardTitle1" style="font-size: 1.2rem; font-weight: 600; line-height: 1.3; margin-bottom: 0.5rem;">The Map Is Not the Territory</div>
+            <div id="pvCardExcerpt1" style="font-size: 0.88rem; line-height: 1.6;">The map of reality is not reality itself. Even the best maps are imperfect reductions.</div>
+          </div>
+          <div id="pvCard2" style="padding: 1.25rem; border-radius: 6px;">
+            <div id="pvCardMeta2" style="font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem;">Decision Making · 5 min</div>
+            <div id="pvCardTitle2" style="font-size: 1.2rem; font-weight: 600; line-height: 1.3; margin-bottom: 0.5rem;">Inversion: The Power of Avoiding Stupidity</div>
+            <div id="pvCardExcerpt2" style="font-size: 0.88rem; line-height: 1.6;">Instead of thinking about what you want, think about what you want to avoid.</div>
+          </div>
+        </div>
+
+        <!-- Preview blockquote -->
+        <blockquote id="pvQuote" style="border-left-width: 3px; border-left-style: solid; padding-left: 1.25rem; margin: 2rem 0;">
+          <p id="pvQuoteText" style="font-style: italic; font-size: 1.1rem; line-height: 1.6;">"We are drowning in information but starving for wisdom."</p>
+          <cite id="pvQuoteCite" style="display: block; font-style: normal; font-size: 0.78rem; margin-top: 0.5rem;">— E.O. Wilson</cite>
+        </blockquote>
+
+        <!-- Preview button row -->
+        <div style="margin-top: 2rem;">
+          <button id="pvBtnPrimary" style="padding: 10px 24px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; border: none; cursor: pointer; margin-right: 0.5rem;">Browse All Articles</button>
+          <button id="pvBtnSecondary" style="padding: 10px 24px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; background: transparent; cursor: pointer; margin-right: 0.5rem;">View Projects</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 7: NEXT STEPS
+       ============================================ -->
+  <section id="next-steps">
+    <div class="section-header">
+      <div class="section-label">07 · What's Next</div>
+      <div class="section-title">After You Choose</div>
+      <div class="section-subtitle">Once you've picked your palette and fonts, I'll generate these deliverables:</div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem;">
+      <div style="border: 1px solid #e8e6e1; border-radius: 8px; padding: 1.5rem; background: #fff;">
+        <div style="font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #9a9386; margin-bottom: 0.5rem;">File 1</div>
+        <div style="font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem;">design-tokens.css</div>
+        <div style="font-size: 0.85rem; color: #6b6b6b; line-height: 1.5;">CSS custom properties for colors, typography, spacing. Drop into any project — works with or without Tailwind.</div>
+      </div>
+      <div style="border: 1px solid #e8e6e1; border-radius: 8px; padding: 1.5rem; background: #fff;">
+        <div style="font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #9a9386; margin-bottom: 0.5rem;">File 2</div>
+        <div style="font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem;">tailwind.preset.js</div>
+        <div style="font-size: 0.85rem; color: #6b6b6b; line-height: 1.5;">A Tailwind preset you can import in any project. Extends your tokens as theme values.</div>
+      </div>
+      <div style="border: 1px solid #e8e6e1; border-radius: 8px; padding: 1.5rem; background: #fff;">
+        <div style="font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #9a9386; margin-bottom: 0.5rem;">File 3</div>
+        <div style="font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem;">DESIGN-GUIDE.md</div>
+        <div style="font-size: 0.85rem; color: #6b6b6b; line-height: 1.5;">A reference doc with usage rules, dos/don'ts, and examples. Feed it to agents as context for every project.</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Design Language Moodboard · github.com/sumitgarg/design-language
+</footer>
+
+<script>
+  // ==========================================
+  // PALETTE DEFINITIONS
+  // ==========================================
+  const palettes = {
+    'scholars-study': {
+      bg: '#faf8f4', surface: '#fff', border: '#ede4d5',
+      text: '#3d3427', textMuted: '#7a6c4f', textFaint: '#b0a898',
+      accent: '#8b6914', accentBg: '#faf8f4',
+      cardBg: '#fff', cardBorder: '#ede4d5',
+      btnBg: '#3d3427', btnColor: '#faf8f4',
+      btnSecBorder: '#d4c5a9', btnSecColor: '#3d3427',
+      quoteBorder: '#d4c5a9', linkColor: '#8b6914',
+      navBrand: '#3d3427', navLink: '#7a6c4f'
+    },
+    'ink-stone': {
+      bg: '#f7f7f5', surface: '#fff', border: '#e8e6e1',
+      text: '#363330', textMuted: '#6b6560', textFaint: '#b0a898',
+      accent: '#5a7d6e', accentBg: '#f7f7f5',
+      cardBg: '#fff', cardBorder: '#e8e6e1',
+      btnBg: '#363330', btnColor: '#f7f7f5',
+      btnSecBorder: '#d0cdc7', btnSecColor: '#363330',
+      quoteBorder: '#b0a898', linkColor: '#5a7d6e',
+      navBrand: '#363330', navLink: '#6b6560'
+    },
+    'deep-evening': {
+      bg: '#1a1816', surface: '#242220', border: '#3a3735',
+      text: '#e5e2dc', textMuted: '#a09a8f', textFaint: '#5c564d',
+      accent: '#c9a84c', accentBg: '#242220',
+      cardBg: '#242220', cardBorder: '#3a3735',
+      btnBg: '#c9a84c', btnColor: '#1a1816',
+      btnSecBorder: '#5c564d', btnSecColor: '#e5e2dc',
+      quoteBorder: '#c9a84c', linkColor: '#c9a84c',
+      navBrand: '#e5e2dc', navLink: '#a09a8f'
+    },
+    'indian-earth': {
+      bg: '#faf6f0', surface: '#fff', border: '#ede4d5',
+      text: '#3d2b1f', textMuted: '#8b5e3c', textFaint: '#c4a67d',
+      accent: '#c2452d', accentBg: '#faf6f0',
+      cardBg: '#fff', cardBorder: '#ede4d5',
+      btnBg: '#3d2b1f', btnColor: '#faf6f0',
+      btnSecBorder: '#c4a67d', btnSecColor: '#3d2b1f',
+      quoteBorder: '#c2452d', linkColor: '#c2452d',
+      navBrand: '#3d2b1f', navLink: '#8b5e3c'
+    },
+    'ocean-ink': {
+      bg: '#f5f6f8', surface: '#fff', border: '#dfe3ea',
+      text: '#1e2536', textMuted: '#4a5468', textFaint: '#8891a5',
+      accent: '#2e7d6a', accentBg: '#f5f6f8',
+      cardBg: '#fff', cardBorder: '#dfe3ea',
+      btnBg: '#1e2536', btnColor: '#f5f6f8',
+      btnSecBorder: '#c0c7d4', btnSecColor: '#1e2536',
+      quoteBorder: '#2e7d6a', linkColor: '#2e7d6a',
+      navBrand: '#1e2536', navLink: '#4a5468'
+    },
+    'minimalist': {
+      bg: '#ffffff', surface: '#fff', border: '#f0f0f0',
+      text: '#1a1a1a', textMuted: '#777777', textFaint: '#c0c0c0',
+      accent: '#1a1a1a', accentBg: '#ffffff',
+      cardBg: '#fff', cardBorder: '#f0f0f0',
+      btnBg: '#1a1a1a', btnColor: '#ffffff',
+      btnSecBorder: '#c0c0c0', btnSecColor: '#333333',
+      quoteBorder: '#c0c0c0', linkColor: '#333333',
+      navBrand: '#1a1a1a', navLink: '#777777'
+    }
+  };
+
+  // ==========================================
+  // SELECTION STATE
+  // ==========================================
+  function selectFont(el) {
+    document.querySelectorAll('.font-pair').forEach(fp => fp.classList.remove('selected'));
+    el.classList.add('selected');
+    
+    const serifFont = el.dataset.serif;
+    const sansFont = el.dataset.sans;
+    
+    // Update selects
+    const serifSelect = document.getElementById('previewSerifFont');
+    const sansSelect = document.getElementById('previewSansFont');
+    
+    for (let opt of serifSelect.options) {
+      if (opt.value.includes(serifFont.replace(/'/g, "'"))) {
+        serifSelect.value = opt.value;
+        break;
+      }
+    }
+    for (let opt of sansSelect.options) {
+      if (opt.value.includes(sansFont.replace(/'/g, "'"))) {
+        sansSelect.value = opt.value;
+        break;
+      }
+    }
+    
+    updatePreview();
+  }
+
+  function selectPalette(el) {
+    document.querySelectorAll('.palette-card').forEach(pc => pc.classList.remove('selected'));
+    el.classList.add('selected');
+    
+    const paletteName = el.dataset.palette;
+    document.getElementById('previewPalette').value = paletteName;
+    updatePreview();
+  }
+
+  // ==========================================
+  // LIVE PREVIEW UPDATE
+  // ==========================================
+  function updatePreview() {
+    const paletteName = document.getElementById('previewPalette').value;
+    const serifFont = document.getElementById('previewSerifFont').value;
+    const sansFont = document.getElementById('previewSansFont').value;
+    const p = palettes[paletteName];
+
+    const body = document.getElementById('previewBody');
+    body.style.background = p.bg;
+    body.style.color = p.text;
+    body.style.fontFamily = sansFont;
+
+    // Nav
+    document.getElementById('pvNavBrand').style.color = p.navBrand;
+    document.getElementById('pvNavBrand').style.fontFamily = sansFont;
+    ['pvNavLink1', 'pvNavLink2', 'pvNavLink3'].forEach(id => {
+      const el = document.getElementById(id);
+      el.style.color = p.navLink;
+      el.style.fontFamily = sansFont;
+    });
+    
+    // Nav border
+    body.querySelector('div').style.borderBottomColor = p.border;
+
+    // Label
+    document.getElementById('pvLabel').style.color = p.textFaint;
+
+    // Heading
+    const heading = document.getElementById('pvHeading');
+    heading.style.fontFamily = serifFont;
+    heading.style.color = p.text;
+
+    // Subtext
+    const subtext = document.getElementById('pvSubtext');
+    subtext.style.color = p.textMuted;
+
+    // Cards
+    ['pvCard1', 'pvCard2'].forEach((id, i) => {
+      const card = document.getElementById(id);
+      card.style.background = p.cardBg;
+      card.style.border = `1px solid ${p.cardBorder}`;
+    });
+
+    ['pvCardMeta1', 'pvCardMeta2'].forEach(id => {
+      document.getElementById(id).style.color = p.textFaint;
+    });
+
+    ['pvCardTitle1', 'pvCardTitle2'].forEach(id => {
+      const el = document.getElementById(id);
+      el.style.fontFamily = serifFont;
+      el.style.color = p.text;
+    });
+
+    ['pvCardExcerpt1', 'pvCardExcerpt2'].forEach(id => {
+      document.getElementById(id).style.color = p.textMuted;
+    });
+
+    // Quote
+    document.getElementById('pvQuote').style.borderLeftColor = p.quoteBorder;
+    const quoteText = document.getElementById('pvQuoteText');
+    quoteText.style.fontFamily = serifFont;
+    quoteText.style.color = p.textMuted;
+    document.getElementById('pvQuoteCite').style.color = p.textFaint;
+
+    // Buttons
+    const btnPrimary = document.getElementById('pvBtnPrimary');
+    btnPrimary.style.background = p.btnBg;
+    btnPrimary.style.color = p.btnColor;
+    btnPrimary.style.fontFamily = sansFont;
+
+    const btnSecondary = document.getElementById('pvBtnSecondary');
+    btnSecondary.style.border = `1px solid ${p.btnSecBorder}`;
+    btnSecondary.style.color = p.btnSecColor;
+    btnSecondary.style.fontFamily = sansFont;
+  }
+
+  // Initialize
+  updatePreview();
+</script>
+
+</body>
+</html>
